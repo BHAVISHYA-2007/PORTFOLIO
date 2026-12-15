@@ -1,6 +1,6 @@
 # Bhavishya Bhati
 
-Open Portfolio.html for a standalone preview. For development use Node 22.20 or newer, run `npm ci` and `npm run dev -- --port 5183`. Run `npm run build` and publish the contents of dist to a static host. Set the Open Graph image in index.html to an absolute URL on your domain before publishing.
+Open Portfolio.html for a standalone preview. For development use Node 22.20 or newer, run `npm ci` and `npm run dev -- --port 5183`. Run `npm run build` and publish the contents of `dist` to a static host. For GitHub Pages, the workflow in `.github/workflows/pages.yml` builds and deploys `dist` on pushes to `main`. In the repository settings, set **Pages > Build and deployment > Source** to **GitHub Actions**. Set the Open Graph image in index.html to an absolute URL on your domain before publishing.
 
 ## Contact
 

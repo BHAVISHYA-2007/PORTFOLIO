@@ -1,0 +1,273 @@
+#arcade {
+  background:
+    radial-gradient(#312845 1px, transparent 1px) 0 0/12px 12px,
+    #111016;
+  padding: clamp(20px, 3.5vw, 52px);
+  gap: 4vw;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 46%);
+  outline: none;
+}
+#arcade h3 {
+  color: var(--lime);
+  text-shadow: 4px 4px #6340cf;
+}
+#arcade .games {
+  display: grid;
+  gap: 8px;
+}
+#arcade .games button {
+  justify-content: start;
+  background: #22202c;
+  color: var(--page);
+  border: 1px solid #554b69;
+  box-shadow: 3px 3px #070609;
+  text-align: left;
+  font: 700 clamp(14px, 1.4vw, 20px) "Space Grotesk Variable";
+  padding: 8px 14px;
+}
+#arcade .games button span {
+  font: 11px "Press Start 2P";
+  color: var(--lav);
+  width: 34px;
+}
+#arcade .games button[aria-pressed="true"] {
+  background: var(--lime);
+  color: #111;
+  box-shadow: 3px 3px #8562ec;
+}
+#arcade .games button[aria-pressed="true"] span {
+  color: #111;
+}
+#arcade .games button[aria-pressed="true"]:after {
+  content: "◀";
+  margin-left: auto;
+}
+#arcade .console {
+  animation: none;
+  width: 100%;
+  min-width: 0;
+  font-size: clamp(8px, 0.85vw, 12px);
+  border-radius: 12px 12px 30px 12px;
+  padding: 16px;
+}
+#arcade .console p {
+  color: #1a1521;
+  font: 600 14px/1.3 "Space Grotesk Variable";
+  margin: 6px 0 14px;
+}
+.cabTop {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.cabTop strong {
+  margin-right: auto;
+  line-height: 1.55;
+  font-size: clamp(11px, 1vw, 15px);
+}
+.cabTop button {
+  padding: 8px;
+  background: #171521;
+  color: var(--lav);
+  border-radius: 50%;
+}
+.cabTop button[aria-pressed="true"] {
+  color: var(--lime);
+}
+#arcade .pad button {
+  padding: 5px;
+  min-width: 38px;
+  min-height: 42px;
+}
+#arcade .pad {
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+#arcade .launch {
+  background: var(--lime);
+}
+#arcade .pad svg,
+.cabTop svg {
+  width: 20px;
+  height: 20px;
+}
+#arcade .screen {
+  background: #101015;
+  box-shadow: 0 0 0 3px #121019;
+  isolation: isolate;
+  margin: 14px auto;
+}
+#arcade canvas {
+  touch-action: none;
+}
+#arcade .screen button {
+  position: static;
+  translate: none;
+  white-space: normal;
+  padding: 0;
+  justify-content: center;
+  text-decoration: none;
+}
+.cabOverlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0b081650;
+}
+#arcade .cabOverlay button {
+  padding: 16px;
+  color: #101015;
+  box-shadow: 4px 4px #7753dc;
+}
+.boardPuzzle {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4%;
+  padding: 4%;
+  color: #fff;
+  text-align: center;
+  line-height: 1.45;
+}
+.boardPuzzle code,
+.boardPuzzle input,
+.boardPuzzle b,
+#arcade .debug button {
+  font: clamp(12px, 1.15vw, 18px)/1.25 var(--mono);
+  overflow-wrap: anywhere;
+}
+.boardPuzzle input {
+  background: #24212d;
+  color: white;
+  padding: 10px;
+  border: 1px solid var(--lav);
+  text-transform: none;
+}
+.boardPuzzle code {
+  color: var(--lime);
+}
+#arcade .debug button {
+  color: #121212;
+  width: 100%;
+  min-height: 16%;
+  background: var(--lav);
+}
+#arcade .debug button:disabled {
+  background: #ff806e;
+  text-decoration: line-through;
+}
+.tileGrid {
+  display: grid;
+  width: 94%;
+  aspect-ratio: 1;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+}
+#arcade .tileGrid button {
+  background: #2b2540;
+  color: #9a8dbc;
+  font-size: 16px;
+  aspect-ratio: 1;
+  min-width: 0;
+}
+#arcade .tileGrid button.lit {
+  color: var(--lime);
+  background: #243320;
+}
+#arcade .tileGrid button.flipped {
+  background: #f5f0e8;
+}
+.tileGrid img {
+  width: 64%;
+}
+.tileGrid svg {
+  width: 100%;
+}
+#arcade.expanded,
+#arcade:fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100vw;
+  height: 100dvh;
+  transform: none !important;
+  opacity: 1 !important;
+  margin: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  padding: 12px;
+}
+#arcade:is(.expanded, :fullscreen) .cabMenu {
+  display: none;
+}
+#arcade:is(.expanded, :fullscreen) .console {
+  width: min(96vw, max(300px, calc(100dvh - 202px)));
+  flex: none;
+}
+@media (max-width: 850px) {
+  #arcade {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: 14px;
+  }
+  #arcade .games {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  #arcade .games button {
+    font-size: 13px;
+    padding: 6px;
+  }
+  #arcade .games button span,
+  #arcade .games button[aria-pressed="true"]:after {
+    display: none;
+  }
+  #arcade .console {
+    width: min(100%, 440px);
+    justify-self: center;
+    padding: 10px;
+  }
+  #arcade .pad button {
+    min-width: 32px;
+    flex: 1;
+  }
+  #arcade .boardPuzzle input {
+    font-size: 16px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #arcade:is(.expanded, :fullscreen) .console {
+    width: min(94vw, 700px);
+    display: grid;
+    grid-template-columns: minmax(200px, calc(100dvh - 85px)) 1fr;
+    gap: 8px 20px;
+    align-items: center;
+  }
+  #arcade:is(.expanded, :fullscreen) .screen {
+    grid-area: 1/1/5/2;
+    width: 100%;
+    margin: 0;
+  }
+}
+#arcade .boardPuzzle,
+#arcade .boardPuzzle * {
+  text-transform: none;
+}
+#arcade .boardPuzzle input:focus {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+#arcade .cabTop button {
+  min-height: 40px;
+  min-width: 40px;
+  justify-content: center;
+}
+#arcade .screen:has(.cabOverlay) .boardPuzzle {
+  filter: blur(5px);
+}

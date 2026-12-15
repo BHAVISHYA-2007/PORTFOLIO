@@ -1,0 +1,577 @@
+.sticker,
+.circuit button {
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: none;
+  text-decoration: none !important;
+}
+.sticker {
+  z-index: 3;
+  rotate: none;
+  pointer-events: auto;
+  line-height: 1;
+}
+.sticker > * {
+  pointer-events: none;
+}
+.sticker:active,
+.circuit button:active {
+  translate: none;
+  cursor: grabbing;
+}
+.sticker.grabbed,
+.sticker.flying {
+  z-index: 12;
+  will-change: transform;
+}
+.sticker.grabbed {
+  filter: drop-shadow(4px 7px 0 #0007);
+}
+#home:has(.intro .sticker:focus) .intro,
+#home:has(.intro .sticker.grabbed) .intro,
+#home:has(.intro .sticker.flying) .intro {
+  z-index: 6;
+}
+.art {
+  z-index: 3;
+  pointer-events: none;
+}
+.print {
+  pointer-events: auto;
+}
+.faceKey {
+  position: absolute;
+  top: -7%;
+  right: -5%;
+  width: 24%;
+  aspect-ratio: 1;
+}
+.faceKey .smile {
+  position: static;
+  width: 100%;
+  rotate: 14deg;
+}
+.sticker.code {
+  bottom: 2%;
+  left: -11%;
+  border: none;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+}
+.sticker.code svg {
+  background: var(--lime);
+  padding: 10%;
+  border: 3px solid black;
+  border-radius: 12%;
+  box-shadow: 4px 4px #111;
+  rotate: -11deg;
+  transition: rotate 0.22s;
+}
+.sticker.code:hover svg {
+  rotate: 5deg;
+}
+.sticker.note {
+  top: -14%;
+  left: 4%;
+  white-space: nowrap;
+  min-height: 40px;
+  align-items: center;
+}
+.sticker.note svg {
+  top: 75%;
+  left: 99%;
+}
+.starKey {
+  position: relative;
+  vertical-align: baseline;
+}
+.starKey svg {
+  margin: 0;
+}
+.stickerHint {
+  position: absolute;
+  right: 9%;
+  top: calc(100% + 42px);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  pointer-events: auto;
+  font: 12px var(--mono);
+  color: var(--lav);
+  text-transform: uppercase;
+}
+.stickerHint button {
+  border: 1px solid #777;
+  padding: 7px;
+  transition: rotate 0.4s;
+}
+.stickerHint button:hover {
+  rotate: -40deg;
+  color: var(--lime);
+}
+.bottom {
+  z-index: 4;
+  pointer-events: none;
+}
+.bottom a {
+  pointer-events: auto;
+}
+#lab {
+  background-color: #18181c;
+}
+#lab > h2 {
+  max-width: 17ch;
+  margin-bottom: 20px;
+}
+#lab > p {
+  max-width: 65ch;
+}
+.sim {
+  padding: 0;
+  background: #141418;
+  border: 2px solid #aaa1c9;
+  box-shadow: 7px 7px #9076ee;
+}
+.starters {
+  padding: 16px 24px;
+  border-bottom: 1px solid #625f71;
+  background: #23232b;
+}
+.starters button:last-child {
+  margin-left: auto;
+}
+.starters button {
+  padding: 9px 14px;
+}
+.starters svg.part {
+  width: 26px;
+  height: 28px;
+}
+.workspace {
+  margin: 0;
+  gap: 0;
+  grid-template-columns: minmax(325px, 2fr) minmax(0, 3fr);
+}
+.controls,
+.monitor {
+  padding: clamp(18px, 2.4vw, 38px);
+}
+.controls {
+  border-right: 1px solid #565461;
+  background: #1c1c21;
+}
+.controls label,
+.controls legend {
+  color: #dfd8ff;
+  font: 13px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.controls fieldset {
+  margin: 20px 0 26px;
+  min-width: 0;
+}
+.controls fieldset:last-child {
+  margin-bottom: 0;
+}
+.controls input,
+.controls select {
+  background: #111115;
+  border-color: #5d596a;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.choices button {
+  flex-direction: column;
+  justify-content: center;
+  background: #2b2b34;
+  padding: 12px 1px;
+  font-size: clamp(12px, 1vw, 16px);
+  border: 1px solid #535461;
+  min-width: 0;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.choices button[aria-pressed="true"] {
+  border-color: var(--lime);
+  background: #2b3424;
+  color: var(--lime);
+  box-shadow: inset 0 -3px var(--lime);
+}
+.choices .part {
+  width: 54px;
+  height: 56px;
+  transition: transform 0.3s;
+}
+.choices button:hover .part {
+  transform: translateY(-4px) rotate(6deg);
+}
+.part {
+  --signal: #a49cc6;
+  pointer-events: none;
+}
+.monitor .presets small {
+  font-size: clamp(14px, 1.4vw, 22px);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.monitor .presets button {
+  min-width: 90px;
+  justify-content: center;
+}
+.circuit {
+  height: clamp(225px, 19vw, 316px);
+  position: relative;
+  margin-top: 16px;
+  isolation: isolate;
+  background-color: #0e0e13;
+  background-image: radial-gradient(#454450 1px, transparent 1px);
+  background-size: 15px 15px;
+  border: 1px solid #474752;
+  overflow: hidden;
+}
+.traces {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 3;
+  stroke-dasharray: 6 5;
+  pointer-events: none;
+}
+.on .traces {
+  animation: current 0.7s linear infinite;
+}
+@keyframes current {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+.circuit button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  flex-direction: column;
+  gap: 6px;
+  padding: 5px;
+  color: white;
+  font: 12px var(--mono);
+  white-space: nowrap;
+}
+.circuit button:active {
+  z-index: 4;
+}
+.circuit button span {
+  background: #202027;
+  border: 1px solid #666475;
+  padding: 4px 7px;
+}
+.circuit button:hover span,
+.circuit button:active span {
+  border-color: var(--lav);
+  color: var(--lav);
+}
+.circuit .part {
+  width: clamp(64px, 6.6vw, 104px);
+  height: auto;
+  filter: drop-shadow(3px 4px #000);
+  --signal: inherit;
+}
+.circuit .rotor {
+  transform-origin: 50% 50%;
+}
+.on .rotor {
+  animation: spin 0.84s linear infinite;
+}
+.circuit .water {
+  opacity: 0;
+}
+.on .water {
+  opacity: 1;
+  animation: current 0.7s infinite linear;
+}
+.on .part5 {
+  filter: drop-shadow(0 0 10px #c6ff4d70);
+}
+.wirehint,
+.wirehint span,
+.traceTitle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.wirehint,
+.traceTitle {
+  justify-content: space-between;
+}
+.wirehint {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #d6cfee;
+}
+.wirehint button {
+  min-height: 32px;
+}
+.traceTitle {
+  margin-top: 18px;
+}
+.traceTitle small {
+  font-size: 12px;
+}
+.monitor output {
+  font-size: 18px;
+}
+.monitor > svg {
+  height: 84px;
+  margin-bottom: 14px;
+}
+.monitor label {
+  font-size: 12px;
+}
+.monitor details {
+  border-top: 1px solid #54545b;
+  padding-top: 12px;
+}
+.monitor summary {
+  cursor: pointer;
+  color: var(--lav);
+}
+.monitor pre {
+  margin-top: 12px;
+}
+.monitor a {
+  font-weight: 700;
+}
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    section:not(#projects) > .label,
+    .caption .label,
+    .topics,
+    .certs h3 {
+      animation: glide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+    .shelf .tray h3 {
+      animation: stamp linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    .arcade .console {
+      animation: boot linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+    #about .photo b:first-of-type,
+    .photo b:last-child {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    .photo b:last-child {
+      animation-direction: reverse;
+    }
+    @keyframes boot {
+      from {
+        rotate: 6deg;
+        scale: 0.91;
+        translate: 0 45px;
+      }
+      to {
+        rotate: 0deg;
+        scale: 1;
+        translate: 0 0;
+      }
+    }
+    @keyframes stamp {
+      from {
+        clip-path: inset(0 100% 0 0);
+      }
+      to {
+        clip-path: inset(0);
+      }
+    }
+    @keyframes glide {
+      from {
+        translate: -30px 0;
+        opacity: 0.2;
+      }
+      to {
+        translate: 0;
+        opacity: 1;
+      }
+    }
+    @keyframes drift {
+      from {
+        translate: -18px 0;
+      }
+      to {
+        translate: 18px 0;
+      }
+    }
+  }
+}
+@media (max-width: 950px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .controls {
+    border: 0;
+    border-bottom: 1px solid #555;
+  }
+  .starters {
+    padding: 14px;
+    gap: 8px;
+  }
+  .starters button {
+    font-size: 13px;
+  }
+  .circuit {
+    height: 260px;
+  }
+  .circuit .part {
+    width: 78px;
+  }
+  .stickerHint {
+    top: calc(100% + 30px);
+  }
+}
+@media (max-width: 700px) {
+  .art {
+    margin-bottom: 92px;
+  }
+  .stickerHint {
+    top: calc(100% + 27px);
+    right: 8%;
+    font-size: 11px;
+  }
+  .sticker.note {
+    top: -20%;
+  }
+  .stickerHint button {
+    padding: 10px;
+  }
+  .starters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .starters button:last-child {
+    margin: 0;
+  }
+  .starters button {
+    gap: 5px;
+    font-size: 12px;
+    padding: 8px 4px;
+    min-height: 46px;
+  }
+  .starters .part {
+    max-width: 23px;
+  }
+  .sim .controls,
+  .sim .monitor {
+    padding: 14px;
+  }
+  .choices .part {
+    width: 44px;
+    height: 48px;
+  }
+  .choices button {
+    font-size: 11px;
+  }
+  .circuit {
+    height: 214px;
+  }
+  .circuit .part {
+    width: 57px;
+  }
+  .circuit button {
+    font-size: 10px;
+  }
+  .wirehint {
+    font-size: 11px;
+  }
+  .wirehint button {
+    gap: 3px;
+  }
+  .monitor output {
+    font-size: 14px;
+  }
+  .monitor .presets button {
+    min-width: 76px;
+    padding: 9px;
+    gap: 5px;
+  }
+  .monitor .presets {
+    gap: 4px;
+  }
+  .traceTitle small {
+    font-size: 10px;
+  }
+  .sim .presets.starters button {
+    padding: 6px 3px;
+  }
+}
+.controls legend span {
+  color: var(--lime);
+  font-size: 10px;
+  margin-left: 8px;
+}
+.choices button {
+  cursor: grab;
+}
+.circuit.receiving {
+  border-color: var(--lime);
+  box-shadow: inset 0 0 0 3px #c6ff4d77;
+}
+.dropMessage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  background: var(--lime);
+  color: #121212;
+  padding: 5px;
+  font-size: 11px;
+  pointer-events: none;
+}
+@media (pointer: coarse) {
+  .controls legend span {
+    display: none;
+  }
+}
+.photo .aboutPrint {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 3px solid var(--page);
+  box-shadow: 9px 9px var(--lav);
+  background: #202022;
+  overflow: hidden;
+}
+.liftPortrait {
+  transform-origin: 320px 740px;
+  transform: scale(1.12);
+  transition: transform 0.65s cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .photo:hover .liftPortrait {
+    transform: scale(1.16) rotate(-1deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .aboutPrint {
+      animation: pan linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+  }
+}

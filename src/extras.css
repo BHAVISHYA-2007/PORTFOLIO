@@ -1,0 +1,313 @@
+.extras {
+  margin: 3rem 0;
+  color: #f5f0e8;
+  scroll-margin-top: 100px;
+}
+.extraHead,
+.extrasRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+.extraHead {
+  justify-content: space-between;
+}
+.extras .extraHead h3 {
+  font: clamp(21px, 3vw, 38px)/1.1 var(--display);
+  letter-spacing: -0.055em;
+  margin: 0;
+  color: inherit;
+}
+.extras small {
+  font: 12px var(--mono);
+  color: var(--lav);
+}
+.extraTiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.extraTiles button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  justify-items: start;
+  text-align: left;
+  color: #111;
+  background: var(--lime);
+  border: 2px solid #050505;
+  padding: clamp(18px, 2.3vw, 36px);
+  box-shadow: 5px 5px #050505;
+  gap: 6px;
+}
+.extraTiles button:before {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#17171755 1px, transparent 1px) 0 0/7px 7px;
+  mask-image: linear-gradient(55deg, transparent 40%, black);
+  transition: transform 0.5s;
+}
+.extraTiles button:hover:before {
+  transform: scale(1.45);
+}
+.extraTiles button:nth-child(2) {
+  background: var(--lav);
+}
+.extraTiles button:nth-child(3) {
+  background: #ff805e;
+}
+.extraTiles button:hover {
+  transform: translateY(-5px) rotate(-1deg);
+  text-decoration: none;
+}
+.extraTiles svg + svg {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+}
+.extraTiles strong {
+  font: clamp(19px, 2.25vw, 34px)/1 var(--display);
+  letter-spacing: -0.065em;
+  margin-top: 28px;
+}
+.extraTiles span {
+  font: 13px var(--mono);
+}
+.extras dialog {
+  background: #151518;
+  color: var(--page);
+  width: min(920px, 94vw);
+  border: 2px solid #57575f;
+  overflow: auto;
+}
+.extras dialog[aria-label="Ask ME AI"] {
+  width: min(610px, 94vw);
+}
+.extraBody {
+  padding: clamp(15px, 3vw, 34px);
+}
+.extraBody > .extraHead {
+  margin: 0 0 22px;
+  border-bottom: 1px solid #47474a;
+  padding-bottom: 16px;
+}
+.extraBody button,
+.fileBtn,
+.extras .secret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font: 14px var(--mono);
+  border: 1px solid #66666a;
+  padding: 10px;
+  min-height: 42px;
+  background: #222226;
+  color: var(--page);
+  cursor: pointer;
+}
+.extraBody button:hover,
+.extraBody button[aria-pressed="true"],
+.extraBody button.saveCard,
+.extraBody form button,
+.fileBtn:hover,
+.extras .secret {
+  background: var(--lime);
+  color: #121214;
+  text-decoration: none;
+}
+.extraBody button svg,
+.fileBtn svg {
+  width: 18px;
+  height: 18px;
+}
+.extraBody p {
+  font:
+    500 16px/1.5 "Space Grotesk Variable",
+    sans-serif;
+  color: #ece9e3;
+  margin: 12px 0;
+  max-width: none;
+}
+.mapView,
+.booth {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+.mapView canvas {
+  width: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.mapView .extrasRow {
+  justify-content: center;
+}
+.placeList {
+  display: grid;
+  gap: 5px;
+  margin-top: 12px;
+}
+.placeList button {
+  justify-content: flex-start;
+}
+.boothShot {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4/5;
+  background: radial-gradient(#49494c 1px, transparent 1px) 0 0/10px 10px;
+  border: 1px solid #555;
+}
+.boothShot div {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  font: 14px var(--mono);
+  color: var(--lime);
+}
+.boothShot video {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+.boothShot canvas {
+  width: 100%;
+}
+.fileBtn {
+  position: relative;
+}
+.fileBtn input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.fileBtn:focus-within {
+  outline: 2px solid white;
+}
+.extras input {
+  min-width: 0;
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: #080809;
+  color: white;
+  font:
+    16px "Space Grotesk Variable",
+    sans-serif;
+  border: 1px solid #555;
+  accent-color: var(--lime);
+}
+.extras input[type="range"] {
+  padding: 12px 0;
+}
+.bbChat form {
+  display: flex;
+  gap: 8px;
+  background: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+}
+.transcript {
+  position: relative;
+  height: min(34dvh, 340px);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  margin-top: 12px;
+  padding-right: 10px;
+}
+.transcript p {
+  white-space: pre-line;
+  background: #25252b;
+  padding: 14px;
+  border-left: 3px solid var(--lav);
+}
+.transcript b {
+  display: block;
+  text-align: right;
+  color: var(--lime);
+  margin-top: 18px;
+}
+.transcript a {
+  color: var(--lav);
+}
+.extras .secret {
+  position: fixed;
+  bottom: 18px;
+  right: 14px;
+  z-index: 300;
+  border: 2px solid black;
+  box-shadow: 4px 4px #050505;
+}
+:root.bbSecret {
+  --lime: #ff9beb;
+  --lav: #8fffe6;
+  --blue: #51dcff;
+}
+.bbSecret #home {
+  background: radial-gradient(ellipse at 70% 45%, #472053, #151321 72%);
+}
+.bbSpark {
+  position: fixed;
+  z-index: 301;
+  color: #ff9beb;
+  pointer-events: none;
+  font-size: 22px;
+}
+@media (max-width: 740px) {
+  .extraTiles,
+  .booth,
+  .mapView {
+    grid-template-columns: 1fr;
+  }
+  .extraTiles button {
+    grid-template-columns: 54px auto;
+    gap: 3px 10px;
+  }
+  .extraTiles svg:first-child {
+    grid-row: span 2;
+  }
+  .extraTiles strong {
+    margin: 0;
+  }
+  .extraTiles span {
+    font-size: 11px;
+  }
+  .mapView canvas,
+  .boothShot {
+    max-width: 300px;
+    margin: auto;
+  }
+  .boothShot {
+    width: min(100%, 28dvh);
+  }
+  .mapView,
+  .booth {
+    gap: 10px;
+  }
+  .extraBody button,
+  .fileBtn {
+    font-size: 12px;
+    padding: 8px;
+  }
+}
+
+.extras .fileBtn {
+  width: auto;
+}
+.extras .bbChat input:focus {
+  outline: 2px solid var(--lime);
+  outline-offset: 0;
+}
+.extras .bbChat form {
+  grid-template-columns: 1fr auto;
+}

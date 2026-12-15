@@ -1,0 +1,330 @@
+.opening {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center, #ed2030, #af061a 63%, #610612);
+  isolation: isolate;
+  animation: heroDissolve 7s cubic-bezier(.42, 0, .22, 1) both;
+}
+.opening:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#17000855 1px, transparent 1.4px) 0 0/4px 4px;
+  z-index: 2;
+  opacity: 0.48;
+  pointer-events: none;
+}
+.film {
+  position: absolute;
+  inset: -4% -11%;
+  display: flex;
+  gap: 6px;
+  background: #140508;
+  transform: skewX(-8deg);
+  animation: reelPull 4.3s both;
+}
+.reel {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  animation: rollFilm 3.3s cubic-bezier(.64,0,.22,1) both;
+}
+.reel:nth-child(2) {
+  animation-direction: reverse;
+  animation-delay: .09s;
+}
+.reel:last-child { animation-delay: .18s; }
+.reel img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 36%;
+  border-bottom: 7px solid #140508;
+  filter: grayscale(.52) contrast(1.16) sepia(.17);
+  clip-path: inset(0);
+}
+.film::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg,#be061c66,transparent 48%,#cc112644);
+  box-shadow: inset 0 0 13vw #180006;
+}
+.mast {
+  position: relative;
+  z-index: 3;
+  transform-origin: center;
+  animation: resolveTitle 7s both;
+  white-space: nowrap;
+  padding: 1.25vw 0.65vw;
+  border-block: 0.35vw solid #fff6e9;
+  box-shadow: 0 0.3vw #60030a, inset 0 0.2vw #60030a;
+}
+.metal {
+  font: 400 13vw/1.04 Anton, Impact, sans-serif;
+  letter-spacing: -0.025em;
+  color: transparent;
+  background: linear-gradient(115deg,#b5afac 0%,white 23%,#f9e8d7 41%,
+    #bdb7ab 46%,white 51%,#eee3da 70%,white 96%) 100% 50%/230% 100%;
+  background-clip: text;
+  filter: drop-shadow(0 0.14vw #a49a91) drop-shadow(0 0.28vw #652324)
+    drop-shadow(0 0.42vw 0.28vw #4e0012);
+  animation: glint 2s 3.9s both;
+}
+.opening button {
+  position: absolute;
+  bottom: 6%;
+  right: 5%;
+  background: #130a0aba;
+  color: white;
+  font: 14px var(--mono);
+  border: 1px solid #fff9;
+  padding: 12px 18px;
+  z-index: 6;
+}
+.countdown {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: white;
+  transform-origin: left;
+  animation: durationLine 7s linear both;
+}
+@keyframes durationLine {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes rollFilm {
+  0%, 10% { transform: translateY(0); }
+  22%, 34% { transform: translateY(-100%); }
+  45%, 55% { transform: translateY(-200%); }
+  66%, 78% { transform: translateY(-300%); }
+  90%, 100% { transform: translateY(-400%); }
+}
+@keyframes reelPull {
+  0% { scale: 1.23; }
+  62% { scale: 1; opacity: 1; }
+  100% { scale: .84; opacity: 0; }
+}
+@keyframes resolveTitle {
+  0%, 39% { opacity: 0; transform: scale(5) rotate(-5deg); }
+  51% { opacity: .75; }
+  68% { transform: scale(1); opacity: 1; }
+  81% { transform: scale(.96); opacity: 1; }
+  90% { transform: scale(.91); opacity: 0; }
+  100% { transform: scale(.91); opacity: 0; }
+}
+@keyframes glint {
+  to {
+    background-position: 0% 50%;
+  }
+}
+.opening::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #121214;
+  pointer-events: none;
+  animation: dimStage 7s ease-in-out both;
+}
+@keyframes dimStage {
+  0%, 78% { opacity: 0; }
+  89%, 100% { opacity: 1; }
+}
+@keyframes heroDissolve {
+  0%, 85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (max-width: 650px) {
+  .film { inset: -3% -49%; transform: skewX(-4deg); }
+  .reel:nth-child(2) { flex: 2.1; }
+  .metal { font-size: 12.8vw; letter-spacing: -0.045em; }
+  .mast { padding: 2vw 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening {
+    display: none;
+  }
+}
+.ambassador {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 16px var(--mono);
+  margin-bottom: 14px;
+}
+.ambassador img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+#achievements {
+  scroll-margin-top: 38px;
+}
+.honors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+  margin: 0 0 42px;
+}
+.honors article {
+  background: var(--page);
+  color: var(--ink);
+  border: 3px solid black;
+  box-shadow: 6px 6px #080809;
+}
+.honors article > img {
+  width: 100%;
+  aspect-ratio: 1.55;
+  object-fit: cover;
+  border-bottom: 3px solid black;
+}
+.honors article > div {
+  padding: clamp(22px, 2.5vw, 44px);
+}
+.honors article:first-child {
+  background: var(--lav);
+}
+.honors article:nth-child(2) {
+  background: var(--lime);
+}
+.honors h3 {
+  margin: 10px 0;
+}
+.honors p {
+  margin: 10px 0;
+  font-size: 17px;
+}
+.honors a {
+  font-weight: 700;
+  border-bottom: 2px solid;
+  margin-top: 12px;
+}
+.honors article:last-child {
+  grid-column: 1/-1;
+}
+#journey .wins {grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width: 760px) {
+  .honors {
+    grid-template-columns: 1fr;
+  }
+  #journey .wins {grid-template-columns:1fr}
+}
+
+.journeyLogo {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  border: 2px solid #111;
+  box-shadow: 4px 4px var(--lav);
+  background: white;
+  border-radius: 10px;
+  margin: 0 0 23px;
+  transition: rotate 0.35s;
+}
+.timeline > div:hover .journeyLogo {
+  rotate: -7deg;
+}
+.honors figure > button {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: #fff;
+  border-bottom: 3px solid #171717;
+}
+.honors figure > button img {
+  width: 100%;
+  aspect-ratio: 1.42;
+  object-fit: contain;
+  transition: transform 0.5s;
+}
+.honors figure > button:hover img {
+  transform: scale(1.035);
+}
+.honors figure > button span {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: #131313;
+  color: white;
+  font: 12px var(--mono);
+  padding: 8px 11px;
+}
+dialog.proof {
+  width: min(1300px, 96vw);
+  max-height: 94dvh;
+  background: #111;
+}
+.proof img {
+  width: 100%;
+  max-height: 92dvh;
+  object-fit: contain;
+}
+.proof::backdrop {
+  background: #080809ed;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .timeline > div,
+    .honors article,
+    .project .cover,
+    .sim,
+    .topics > div {
+      animation: chapter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+    .timeline > div:nth-child(odd) {
+      --from: -5%;
+    }
+    .timeline > div:nth-child(even) {
+      --from: 5%;
+    }
+    .project .cover {
+      animation-name: unfold;
+    }
+    .label:before {
+      animation: turnMark linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes chapter {
+      from {
+        translate: var(--from, 0) 24px;
+        scale: 0.96;
+      }
+      to {
+        translate: 0 0;
+        scale: 1;
+      }
+    }
+    @keyframes unfold {
+      from {
+        clip-path: inset(0 14% 14% 0);
+      }
+      to {
+        clip-path: inset(0);
+      }
+    }
+    @keyframes turnMark {
+      to {
+        rotate: 270deg;
+      }
+    }
+  }
+}
+@media (max-width: 700px) {
+  .journeyLogo {
+    width: 60px;
+    height: 60px;
+  }
+}
+

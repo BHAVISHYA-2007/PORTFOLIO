@@ -1,0 +1,368 @@
+:root {
+  --blue: #aa93ff;
+  --night: #121214;
+  --panel: #202024;
+  --shadow: 5px 5px #050505;
+  background: var(--night);
+  color: var(--page);
+  color-scheme: dark;
+}
+header,
+nav.open {
+  background: #131315 !important;
+  border-color: #434345;
+}
+header:after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--lime);
+  transform-origin: left;
+  transform: scaleX(var(--read, 0));
+}
+nav {
+  gap: clamp(15px, 2vw, 38px);
+}
+nav a:hover,
+.links a:hover,
+.try:hover {
+  color: var(--lime);
+}
+nav a:after {
+  background: var(--lime);
+}
+#home {
+  background-image: radial-gradient(#ffffff20 0.85px, transparent 0.95px);
+}
+h1 .line:last-child,
+.logo span,
+.location svg,
+.label,
+.bottom > a svg {
+  color: var(--lime);
+}
+.intro p,
+.timeline p,
+#about p {
+  color: #c9c8ca;
+}
+.try {
+  font-weight: 700;
+  margin-left: 6px;
+}
+.btn,
+.photo b,
+.tools,
+.wins,
+.loader,
+.code,
+.close,
+#contact,
+.cover,
+.print {
+  color: var(--ink);
+}
+.btn {
+  border-color: #070707;
+  box-shadow: 4px 4px #685cff;
+}
+.btn:hover {
+  box-shadow: 6px 6px #685cff;
+}
+.print {
+  background-color: #a994fa;
+  box-shadow:
+    9px 9px #050505,
+    10px 10px var(--lav);
+}
+.note {
+  color: var(--page);
+}
+.code {
+  background: var(--lime);
+}
+.marquee {
+  color: var(--ink);
+  background: var(--lime);
+  border-block: 3px solid black;
+}
+.marquee svg,
+.marquee span:nth-child(even) svg {
+  color: var(--ink);
+}
+#skills,
+#journey,
+.dark.lab {
+  background: #19191d;
+}
+section {
+  border-color: #3e3e43;
+}
+.timeline > div {
+  border-color: #63636b;
+}
+.timeline:before {
+  background: #38383d;
+}
+.project,
+dialog {
+  background: var(--panel);
+  color: var(--page);
+  border-color: #57575f;
+}
+.project:hover {
+  border-color: var(--lime);
+}
+.tag {
+  color: var(--ink);
+}
+.copy small,
+.certs small,
+.copy .links button,
+.lab h3 {
+  color: var(--lime);
+}
+.photo img {
+  box-shadow: 9px 9px var(--lav);
+}
+.wins > div {
+  transition: rotate 0.3s;
+}
+.wins > div:hover {
+  rotate: -2deg;
+}
+.certs {
+  margin-top: 70px;
+}
+.certs h3 {
+  margin-bottom: 25px;
+}
+.certs div {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding: 20px 0;
+  border-top: 1px solid #555;
+  font-size: clamp(18px, 2vw, 30px);
+}
+.certs a {
+  color: var(--lav);
+  margin-top: 22px;
+}
+#contact .label,
+#contact .links a:hover {
+  color: var(--ink);
+}
+#contact form {
+  color-scheme: light;
+}
+footer.dark {
+  background: #09090a;
+}
+.presets {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.presets button {
+  font: 14px var(--mono);
+  padding: 12px 16px;
+  border: 1px solid #74747d;
+  background: #242427;
+  color: white;
+}
+.presets button:hover,
+.presets button[aria-pressed="true"] {
+  background: var(--lime);
+  color: #111;
+  text-decoration: none;
+}
+.sim {
+  background: #101013;
+  border: 2px solid var(--lav);
+  box-shadow: 7px 7px var(--lav);
+  padding: clamp(16px, 3vw, 48px);
+  margin: 40px 0 90px;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 4vw;
+  margin-top: 32px;
+}
+.controls input,
+.controls select {
+  display: block;
+  width: 100%;
+  border: 1px solid #777;
+  color: white;
+  background: #242427;
+  padding: 12px;
+  font: 16px "Space Grotesk Variable";
+  margin-top: 10px;
+}
+.sim input[type="range"] {
+  accent-color: var(--lime);
+  padding: 0;
+  cursor: ew-resize;
+  min-height: 32px;
+  border: none;
+}
+.monitor {
+  min-width: 0;
+  --signal: #bebec5;
+}
+.monitor.on {
+  --signal: var(--lime);
+}
+.monitor .presets {
+  justify-content: space-between;
+}
+.wire {
+  display: flex;
+  align-items: center;
+  padding: 30px 0 15px;
+  color: var(--signal);
+}
+.wire i {
+  flex: 1;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 10px,
+    transparent 10px 15px
+  );
+}
+.on .wire i {
+  animation: pulse 0.6s linear infinite;
+}
+.wire svg {
+  width: 48px;
+  height: 48px;
+}
+.wire b {
+  font: 20px var(--mono);
+  padding: 16px;
+  border: 3px dashed;
+}
+.on .d0 {
+  animation: spin 1s linear infinite;
+}
+.on .d1 {
+  fill: var(--lime);
+  color: #fff;
+}
+.on .d2 {
+  animation: float 0.8s infinite;
+}
+.monitor output {
+  color: var(--signal);
+  display: block;
+  text-align: right;
+  font-family: var(--mono);
+}
+.monitor > svg {
+  width: 100%;
+  height: 90px;
+  color: var(--signal);
+  background: repeating-linear-gradient(
+    0deg,
+    #28282c 0 1px,
+    transparent 1px 18px
+  );
+  margin-bottom: 14px;
+}
+.monitor pre {
+  font: 13px/1.5 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--lav);
+  border-left: 2px solid;
+  padding-left: 14px;
+}
+.monitor a {
+  margin-top: 18px;
+  color: var(--lime);
+}
+@keyframes pulse {
+  to {
+    background-position: 15px 0;
+  }
+}
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .photo img {
+      animation: pan linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+    @keyframes pan {
+      from {
+        clip-path: inset(14% 0 14% 0);
+        scale: 1.05;
+      }
+      to {
+        clip-path: inset(0);
+        scale: 1;
+      }
+    }
+  }
+}
+@media (max-width: 980px) {
+  nav {
+    gap: 12px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 800px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .controls,
+  .monitor {
+    min-width: 0;
+  }
+  .presets button {
+    font-size: 12px;
+    padding: 11px;
+  }
+  .try {
+    font-size: 14px;
+    margin: 0;
+  }
+  nav.open {
+    max-height: 80dvh;
+    overflow: auto;
+  }
+}
+@media (max-width: 540px) {
+  .try {
+    display: none;
+  }
+  .sim {
+    box-shadow: 4px 4px var(--lav);
+  }
+  .wire svg {
+    width: 34px;
+  }
+  .wire b {
+    font-size: 16px;
+    padding: 12px;
+  }
+  .presets {
+    gap: 8px;
+  }
+  .sim .presets button {
+    padding: 10px;
+  }
+  .monitor pre {
+    font-size: 12px;
+  }
+}
+.photo img {
+  object-position: center 36%;
+}
