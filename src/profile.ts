@@ -12,7 +12,7 @@ export const profile = {
   first: "Bhavishya.",
   tagline: "I build things that connect ideas, code & reality.",
   intro:
-    "An IIoT engineering student exploring the intersection of artificial intelligence, full-stack development, cybersecurity, and connected hardware.",
+    "I’m Bhavishya Bhati, an Industrial IoT student at USAR, GGSIPU. I build connected hardware, AI tools and full-stack web apps.",
   bio: [
     "I’m Bhavishya Bhati, a second-year Industrial Internet of Things student at USAR, GGSIPU. I like following a signal all the way from a sensor pin to the screen in someone’s hand.",
     "I start with a small question. Can a voice assistant work without Wi-Fi? Can a tiny board stream video? Then I build the smallest version I can test and see where it breaks.",
