@@ -193,6 +193,10 @@ function About() {
             {t}
           </p>
         ))}
+        <a className="eventPortrait" href="./bhati.webp">
+          <img src="./bhati.webp" alt="Bhavishya Bhati at the podium during Brainwave 2026" width="64" height="80" loading="lazy" />
+          <span>Brainwave 2026 ↗<small>ACTS-EDC · Organizing team</small></span>
+        </a>
       </div>
     </section>
   );

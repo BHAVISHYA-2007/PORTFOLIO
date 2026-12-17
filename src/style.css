@@ -848,3 +848,24 @@ nav a:before {
 nav a:after {
   left: 0;
 }
+
+#about .eventPortrait {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  font: 700 1rem/1.45 system-ui, sans-serif;
+  color: var(--lime);
+}
+#about .eventPortrait img {
+  width: 64px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+#about .eventPortrait small {
+  display: block;
+  color: var(--page);
+  font-weight: 400;
+}
+#about .eventPortrait:hover span { text-decoration: underline }
